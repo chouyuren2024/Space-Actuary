@@ -1,0 +1,2078 @@
+{
+ "G0": 9.80665,
+ "VISIBLE_WAVELENGTH_M": 5.5e-07,
+ "ORBITS": [
+  {
+   "id": "leo",
+   "altitudeKm": 550,
+   "designLifeYears": 5,
+   "dvInsertKmS": 0,
+   "dvOpsKmS": 0.15,
+   "sunlightFactor": 0.62,
+   "contactHoursPerDay": 0.6,
+   "radiationFactor": 1,
+   "capacityKey": "leo"
+  },
+  {
+   "id": "geo",
+   "altitudeKm": 35786,
+   "designLifeYears": 15,
+   "dvInsertKmS": 1.83,
+   "dvOpsKmS": 0.75,
+   "sunlightFactor": 0.85,
+   "contactHoursPerDay": 24,
+   "radiationFactor": 1.5,
+   "capacityKey": "gto"
+  }
+ ],
+ "ROCKETS": [
+  {
+   "id": "light",
+   "costM": 7.5,
+   "capacityKg": {
+    "leo": 200,
+    "gto": 0
+   },
+   "flights": 88,
+   "successes": 84
+  },
+  {
+   "id": "pslv",
+   "costM": 25,
+   "capacityKg": {
+    "leo": 1750,
+    "gto": 1425
+   },
+   "flights": 64,
+   "successes": 59,
+   "geoTransferExtraDvKmS": 0.16
+  },
+  {
+   "id": "medium",
+   "costM": 74,
+   "capacityKg": {
+    "leo": 17500,
+    "gto": 5500
+   },
+   "flights": 690,
+   "successes": 687
+  },
+  {
+   "id": "heavy",
+   "costM": 97,
+   "capacityKg": {
+    "leo": 57000,
+    "gto": 8000
+   },
+   "flights": 13,
+   "successes": 13
+  }
+ ],
+ "BUS_CORE": {
+  "massKg": 18,
+  "powerW": 15,
+  "costM": 2.5,
+  "grade": "qualified"
+ },
+ "EARTH_RADIUS_KM_FOR_FIELD": 6371,
+ "MAGNETORQUER_REFERENCE_ALTITUDE_KM": 550,
+ "UNCONTROLLED_POINTING_DEG": 90,
+ "GRADE_RELIABILITY_LEO_5YR": {
+  "cots": 0.9,
+  "qualified": 0.97,
+  "redundant": 0.995
+ },
+ "GRADE_REFERENCE_YEARS": 5,
+ "DEPLOY_MECHANISM_RELIABILITY": 0.99,
+ "SUBSYSTEMS": {
+  "power": [
+   {
+    "id": "economy",
+    "wPerKg": 25,
+    "baseMassKg": 2,
+    "baseCostM": 0.5,
+    "costPerKwM": 4,
+    "maxRatedW": 300,
+    "grade": "cots",
+    "deployables": 0
+   },
+   {
+    "id": "standard",
+    "wPerKg": 35,
+    "baseMassKg": 5,
+    "baseCostM": 2,
+    "costPerKwM": 2.6,
+    "maxRatedW": "Infinity",
+    "grade": "qualified",
+    "deployables": 1
+   },
+   {
+    "id": "premium",
+    "wPerKg": 70,
+    "baseMassKg": 8,
+    "baseCostM": 4,
+    "costPerKwM": 3.2,
+    "maxRatedW": "Infinity",
+    "grade": "redundant",
+    "deployables": 1
+   }
+  ],
+  "comm": [
+   {
+    "id": "economy",
+    "rateMbps": {
+     "leo": 5,
+     "geo": 0.0012
+    },
+    "powerW": 15,
+    "massKg": 2,
+    "costM": 0.5,
+    "grade": "cots",
+    "deployables": 0
+   },
+   {
+    "id": "standard",
+    "rateMbps": {
+     "leo": 800,
+     "geo": 0.19
+    },
+    "powerW": 120,
+    "massKg": 25,
+    "costM": 6,
+    "grade": "qualified",
+    "deployables": 1
+   },
+   {
+    "id": "premium",
+    "rateMbps": {
+     "leo": 2000,
+     "geo": 130
+    },
+    "powerW": 250,
+    "massKg": 60,
+    "costM": 18,
+    "grade": "redundant",
+    "deployables": 1
+   }
+  ],
+  "attitude": [
+   {
+    "id": "economy",
+    "pointingDeg": 2,
+    "magnetic": true,
+    "powerW": 5,
+    "massKg": 3,
+    "costM": 0.5,
+    "grade": "qualified"
+   },
+   {
+    "id": "standard",
+    "pointingDeg": 0.02,
+    "magnetic": false,
+    "powerW": 40,
+    "massKg": 20,
+    "costM": 4,
+    "grade": "qualified"
+   },
+   {
+    "id": "premium",
+    "pointingDeg": 0.02,
+    "magnetic": false,
+    "powerW": 55,
+    "massKg": 28,
+    "costM": 6.5,
+    "grade": "redundant"
+   }
+  ],
+  "computer": [
+   {
+    "id": "economy",
+    "dataGbitPerDay": 100,
+    "powerW": 1,
+    "massKg": 0.5,
+    "costM": 0.3,
+    "grade": "cots"
+   },
+   {
+    "id": "standard",
+    "dataGbitPerDay": 4000,
+    "powerW": 5,
+    "massKg": 2,
+    "costM": 1.5,
+    "grade": "qualified"
+   },
+   {
+    "id": "premium",
+    "dataGbitPerDay": 1000,
+    "powerW": 25,
+    "massKg": 10,
+    "costM": 8,
+    "grade": "redundant"
+   }
+  ],
+  "structure": [
+   {
+    "id": "economy",
+    "massFraction": 0.1,
+    "costM": 1,
+    "radiationMultiplier": 1.6,
+    "launchSurvival": 0.97,
+    "impactRisk": 0.08
+   },
+   {
+    "id": "standard",
+    "massFraction": 0.18,
+    "costM": 5,
+    "radiationMultiplier": 1,
+    "launchSurvival": 0.995,
+    "impactRisk": 0.03
+   },
+   {
+    "id": "premium",
+    "massFraction": 0.25,
+    "costM": 12,
+    "radiationMultiplier": 0.6,
+    "launchSurvival": 0.999,
+    "impactRisk": 0.01
+   }
+  ]
+ },
+ "PAYLOADS": {
+  "optical": [
+   {
+    "id": "economy",
+    "apertureM": 0.09,
+    "bands": 4,
+    "dataGbitPerDay": 20,
+    "powerW": 20,
+    "massKg": 5,
+    "costM": 2,
+    "grade": "cots"
+   },
+   {
+    "id": "standard",
+    "apertureM": 0.5,
+    "bands": 16,
+    "dataGbitPerDay": 500,
+    "powerW": 250,
+    "massKg": 200,
+    "costM": 35,
+    "grade": "qualified"
+   },
+   {
+    "id": "premium",
+    "apertureM": 1.1,
+    "bands": 29,
+    "dataGbitPerDay": 3000,
+    "powerW": 600,
+    "massKg": 700,
+    "costM": 80,
+    "grade": "redundant"
+   }
+  ],
+  "transponder": [
+   {
+    "id": "economy",
+    "throughputGbps": 1,
+    "powerW": 1500,
+    "massKg": 250,
+    "costM": 20,
+    "grade": "cots"
+   },
+   {
+    "id": "standard",
+    "throughputGbps": 10,
+    "powerW": 4500,
+    "massKg": 600,
+    "costM": 50,
+    "grade": "qualified"
+   },
+   {
+    "id": "premium",
+    "throughputGbps": 100,
+    "powerW": 12000,
+    "massKg": 2200,
+    "costM": 90,
+    "grade": "redundant"
+   }
+  ],
+  "plasma": [
+   {
+    "id": "economy",
+    "quantities": 2,
+    "dataGbitPerDay": 0.2,
+    "powerW": 2,
+    "massKg": 1,
+    "costM": 1,
+    "grade": "cots"
+   },
+   {
+    "id": "standard",
+    "quantities": 6,
+    "dataGbitPerDay": 2,
+    "powerW": 5,
+    "massKg": 5,
+    "costM": 5,
+    "grade": "qualified"
+   },
+   {
+    "id": "premium",
+    "quantities": 7,
+    "dataGbitPerDay": 4,
+    "powerW": 55,
+    "massKg": 12,
+    "costM": 14,
+    "grade": "redundant"
+   }
+  ]
+ },
+ "SUBSYSTEM_KEYS": [
+  "power",
+  "comm",
+  "payload",
+  "attitude",
+  "structure",
+  "computer"
+ ],
+ "TIER_IDS": [
+  "economy",
+  "standard",
+  "premium"
+ ],
+ "FUELS": [
+  {
+   "id": "hydrazine",
+   "isp": 220,
+   "dryMassKg": 15,
+   "costM": 2,
+   "electric": false,
+   "powerW": 0,
+   "toxic": true
+  },
+  {
+   "id": "af_m315e",
+   "isp": 245,
+   "dryMassKg": 15,
+   "costM": 3,
+   "electric": false,
+   "powerW": 0,
+   "toxic": false
+  },
+  {
+   "id": "biprop",
+   "isp": 320,
+   "dryMassKg": 40,
+   "costM": 5,
+   "electric": false,
+   "powerW": 0,
+   "toxic": true
+  },
+  {
+   "id": "hall",
+   "isp": 1600,
+   "dryMassKg": 35,
+   "costM": 8,
+   "electric": true,
+   "powerW": 1350,
+   "toxic": false
+  },
+  {
+   "id": "ion",
+   "isp": 3100,
+   "dryMassKg": 50,
+   "costM": 12,
+   "electric": true,
+   "powerW": 2300,
+   "toxic": false
+  }
+ ],
+ "TOXIC_HANDLING_COST_M": 2,
+ "PROPELLANT_MAX_KG": 6000,
+ "PROPELLANT_STEP_KG": 5,
+ "AUTO_PROPELLANT_MARGIN": 0.1,
+ "ELECTRIC_TRANSFER_DV_FACTOR": 1.3,
+ "ELECTRIC_TRANSFER_YEARS": 0.5,
+ "ELECTRIC_MIN_POWER_FRACTION": 0.25,
+ "RADIATION_BELT_FACTOR": 3,
+ "LIFTOFF_SHARE_OF_LAUNCH_FAILURE": 0.3,
+ "MISSION_OBJECTIVES": [
+  {
+   "id": "imaging",
+   "payloadKind": "optical",
+   "coverage": {
+    "leo": 1,
+    "geo": 1
+   },
+   "requirement": {
+    "type": "resolution",
+    "maxGsdM": 0.5
+   },
+   "pointingDeg": 0.05,
+   "budgetM": {
+    "leo": 145,
+    "geo": 165
+   }
+  },
+  {
+   "id": "climate",
+   "payloadKind": "optical",
+   "coverage": {
+    "leo": 1,
+    "geo": 0.42
+   },
+   "requirement": {
+    "type": "bands",
+    "bands": 29,
+    "maxGsdM": 1000
+   },
+   "pointingDeg": 0.5,
+   "budgetM": {
+    "leo": 145,
+    "geo": 165
+   }
+  },
+  {
+   "id": "weather",
+   "payloadKind": "optical",
+   "coverage": {
+    "leo": 0.013888888888888888,
+    "geo": 1
+   },
+   "requirement": {
+    "type": "bands",
+    "bands": 16,
+    "maxGsdM": 2000
+   },
+   "pointingDeg": 0.05,
+   "budgetM": {
+    "leo": 140,
+    "geo": 160
+   }
+  },
+  {
+   "id": "comms",
+   "payloadKind": "transponder",
+   "coverage": {
+    "leo": 0.024305555555555556,
+    "geo": 1
+   },
+   "requirement": {
+    "type": "throughput",
+    "gbps": 30
+   },
+   "pointingDeg": 0.1,
+   "budgetM": {
+    "leo": 230,
+    "geo": 250
+   }
+  },
+  {
+   "id": "ionosphere",
+   "payloadKind": "plasma",
+   "coverage": {
+    "leo": 1,
+    "geo": 0
+   },
+   "requirement": {
+    "type": "quantities",
+    "count": 7
+   },
+   "pointingDeg": 2,
+   "budgetM": {
+    "leo": 40,
+    "geo": 40
+   }
+  }
+ ],
+ "CAMPAIGN_PASS_VALUE": 0.5,
+ "EXTENDED_MISSION_COST_PER_YEAR_M": 4,
+ "EXTENSION_MAX_FRACTION": 0.5,
+ "RECOVERABLE_ANOMALY_SHARE": 0.6,
+ "OPS_EVENT_RATE_PER_YEAR": {
+  "leo": 0.3,
+  "geo": 0.1
+ },
+ "EV_SIMULATION_RUNS": 800,
+ "EV_SIMULATION_SEED": 20261115,
+ "COMPONENT_ANOMALIES": {
+  "power": {
+   "id": "battery_fade",
+   "options": [
+    {
+     "id": "reconfigure",
+     "costM": 6,
+     "effect": {}
+    },
+    {
+     "id": "reduce_duty",
+     "costM": 0,
+     "effect": {
+      "multiply": 0.5
+     }
+    }
+   ]
+  },
+  "comm": {
+   "id": "transmitter_fault",
+   "options": [
+    {
+     "id": "big_antenna",
+     "costM": 4,
+     "effect": {
+      "multiply": 0.8
+     }
+    },
+    {
+     "id": "low_gain",
+     "costM": 0,
+     "effect": {
+      "multiply": 0.25
+     }
+    }
+   ]
+  },
+  "payload": {
+   "id": "instrument_fault",
+   "options": [
+    {
+     "id": "patch",
+     "costM": 8,
+     "effect": {
+      "successChance": 0.5,
+      "onFail": {
+       "multiply": 0.78
+      }
+     }
+    },
+    {
+     "id": "degraded",
+     "costM": 0,
+     "effect": {
+      "multiply": 0.78
+     }
+    }
+   ]
+  },
+  "propulsion": {
+   "id": "valve_stuck",
+   "options": [
+    {
+     "id": "new_procedure",
+     "costM": 5,
+     "effect": {}
+    },
+    {
+     "id": "backup_thrusters",
+     "costM": 0,
+     "effect": {
+      "lifeMultiply": 0.7
+     }
+    }
+   ]
+  },
+  "attitude": {
+   "id": "reaction_wheel",
+   "options": [
+    {
+     "id": "new_software",
+     "costM": 10,
+     "effect": {
+      "multiply": 0.9
+     }
+    },
+    {
+     "id": "solar_pressure",
+     "costM": 0,
+     "effect": {
+      "multiply": 0.6
+     }
+    }
+   ]
+  },
+  "bus": {
+   "id": "computer_upset",
+   "options": [
+    {
+     "id": "patch_firmware",
+     "costM": 3,
+     "effect": {}
+    },
+    {
+     "id": "safe_mode_debug",
+     "costM": 0,
+     "effect": {
+      "lostYears": 0.1
+     }
+    }
+   ]
+  }
+ },
+ "TORQUER_ANOMALY": {
+  "id": "torquer_fault",
+  "options": [
+   {
+    "id": "two_axis_control",
+    "costM": 2,
+    "effect": {
+     "multiply": 0.9
+    }
+   },
+   {
+    "id": "spin_stabilize",
+    "costM": 0,
+    "effect": {
+     "multiply": 0.5
+    }
+   }
+  ]
+ },
+ "OPS_EVENTS": [
+  {
+   "id": "conjunction",
+   "weight": {
+    "leo": 3,
+    "geo": 1
+   },
+   "options": [
+    {
+     "id": "maneuver",
+     "costM": 0,
+     "effect": {
+      "dvCostKmS": 0.01
+     }
+    },
+    {
+     "id": "accept_risk",
+     "costM": 0,
+     "effect": {
+      "fatalChance": 0.002
+     }
+    }
+   ]
+  },
+  {
+   "id": "storm_warning",
+   "weight": {
+    "leo": 2,
+    "geo": 2
+   },
+   "options": [
+    {
+     "id": "safe_mode",
+     "costM": 0,
+     "effect": {
+      "lostYears": 0.00821917808219178
+     }
+    },
+    {
+     "id": "keep_operating",
+     "costM": 0,
+     "effect": {
+      "anomalyChance": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "id": "ground_outage",
+   "weight": {
+    "leo": 2,
+    "geo": 0
+   },
+   "options": [
+    {
+     "id": "rent_network",
+     "costM": 2,
+     "effect": {}
+    },
+    {
+     "id": "wait_repair",
+     "costM": 0,
+     "effect": {
+      "lostYears": 0.0821917808219178
+     }
+    }
+   ]
+  }
+ ],
+ "EVENTS": [
+  {
+   "id": "solar_flare",
+   "weight": 1,
+   "effect": {
+    "radiationMultiplier": 1.5
+   }
+  },
+  {
+   "id": "geomagnetic_storm",
+   "weight": 1,
+   "effect": {
+    "leoExtraDvKmS": 0.05,
+    "geoPowerHazardMultiplier": 2
+   }
+  },
+  {
+   "id": "bad_weather",
+   "weight": 1,
+   "effect": {
+    "budgetDeltaM": -5
+   }
+  },
+  {
+   "id": "small_debris",
+   "weight": 1,
+   "effect": {
+    "impactCheck": true
+   }
+  },
+  {
+   "id": "orbital_congestion",
+   "weight": 1,
+   "effect": {
+    "leoExtraDvKmS": 0.03
+   }
+  },
+  {
+   "id": "limited_ground_station",
+   "weight": 1,
+   "effect": {
+    "leoContactMultiplier": 0.5
+   }
+  },
+  {
+   "id": "mass_growth",
+   "weight": 1,
+   "effect": {
+    "dryMassMultiplier": 1.15
+   }
+  },
+  {
+   "id": "budget_cut",
+   "weight": 1,
+   "effect": {
+    "budgetDeltaM": -20
+   }
+  },
+  {
+   "id": "export_control",
+   "weight": 1,
+   "effect": {
+    "bannedTiers": [
+     "premium"
+    ]
+   }
+  },
+  {
+   "id": "launch_manifest",
+   "weight": 1,
+   "effect": {
+    "bannedRockets": [
+     "medium"
+    ]
+   }
+  },
+  {
+   "id": "flagship",
+   "weight": 1,
+   "effect": {
+    "requiredPayloadTier": "premium",
+    "budgetDeltaM": 20
+   }
+  },
+  {
+   "id": "nominal",
+   "weight": 3,
+   "effect": {}
+  }
+ ],
+ "SEARCH_PROPELLANT_FACTORS": [
+  0.6,
+  0.8,
+  0.9,
+  1,
+  1.15,
+  1.3,
+  1.6,
+  2
+ ],
+ "SEARCH_ANALYTIC_POOL": 400,
+ "SEARCH_QUICK_RUNS": 120,
+ "SEARCH_FINALISTS": 15,
+ "BEST_DESIGNS": {
+  "imaging|none|f0a0c0o0": {
+   "ev": 0.7946967895945655,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "economy",
+    "computer": "standard"
+   },
+   "fuel": "hydrazine",
+   "propellantKg": 75,
+   "costM": 144.7,
+   "budgetM": 145
+  },
+  "climate|none|f0a0c0o0": {
+   "ev": 0.7946967895945655,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "economy",
+    "computer": "standard"
+   },
+   "fuel": "hydrazine",
+   "propellantKg": 75,
+   "costM": 144.7,
+   "budgetM": 145
+  },
+  "weather|none|f0a0c0o0": {
+   "ev": 0.7931368140065209,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "standard",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "biprop",
+   "propellantKg": 670,
+   "costM": 157.7,
+   "budgetM": 160
+  },
+  "comms|none|f0a0c0o0": {
+   "ev": 0.570387834906323,
+   "orbit": "geo",
+   "rocket": "heavy",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "biprop",
+   "propellantKg": 4675,
+   "costM": 246.4,
+   "budgetM": 250
+  },
+  "ionosphere|none|f0a0c0o0": {
+   "ev": 0.8012470515037012,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "standard",
+    "attitude": "standard",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hydrazine",
+   "propellantKg": 10,
+   "costM": 39.3,
+   "budgetM": 40
+  },
+  "imaging|none|f1a1c0o0": {
+   "ev": 0.8305808752861956,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 70,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "climate|none|f1a1c0o0": {
+   "ev": 0.8305808752861956,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 70,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "weather|none|f1a1c0o0": {
+   "ev": 0.8460967955255065,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hydrazine",
+   "propellantKg": 1050,
+   "costM": 159.7,
+   "budgetM": 160
+  },
+  "comms|none|f1a1c0o0": {
+   "ev": 0.7640361024928647,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "premium",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hall",
+   "propellantKg": 765,
+   "costM": 243.9,
+   "budgetM": 250
+  },
+  "ionosphere|none|f1a1c0o0": {
+   "ev": 0.8404462790393747,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "premium",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "economy",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "hydrazine",
+   "propellantKg": 10,
+   "costM": 40,
+   "budgetM": 40
+  },
+  "imaging|solar_flare|f1a1c1o0": {
+   "ev": 0.8043745376061288,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 70,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "climate|solar_flare|f1a1c1o0": {
+   "ev": 0.8043745376061288,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 70,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "weather|solar_flare|f1a1c1o0": {
+   "ev": 0.7908383253415866,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hydrazine",
+   "propellantKg": 1050,
+   "costM": 159.7,
+   "budgetM": 160
+  },
+  "comms|solar_flare|f1a1c1o0": {
+   "ev": 0.6911702569694983,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "premium",
+    "computer": "premium"
+   },
+   "fuel": "hall",
+   "propellantKg": 765,
+   "costM": 248,
+   "budgetM": 250
+  },
+  "ionosphere|solar_flare|f1a1c1o0": {
+   "ev": 0.7998836442687229,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "premium",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "economy",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "hydrazine",
+   "propellantKg": 10,
+   "costM": 40,
+   "budgetM": 40
+  },
+  "imaging|solar_flare|f1a1c1o1": {
+   "ev": 0.8343194279879965,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 75,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "imaging|geomagnetic_storm|f1a1c1o1": {
+   "ev": 0.8418346355050319,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 90,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "imaging|bad_weather|f1a1c1o1": {
+   "ev": 0.769639756283718,
+   "orbit": "leo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "standard",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 35,
+   "costM": 134.8,
+   "budgetM": 140
+  },
+  "imaging|small_debris|f1a1c1o1": {
+   "ev": 0.8290397516180049,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 85,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "imaging|orbital_congestion|f1a1c1o1": {
+   "ev": 0.8418346355050319,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 90,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "imaging|limited_ground_station|f1a1c1o1": {
+   "ev": 0.7815786754539361,
+   "orbit": "leo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "standard",
+    "attitude": "standard",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 35,
+   "costM": 141.8,
+   "budgetM": 145
+  },
+  "imaging|mass_growth|f1a1c1o1": {
+   "ev": 0.847539769611459,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 85,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "imaging|budget_cut|f1a1c1o1": {
+   "ev": 0.7364792316977207,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hydrazine",
+   "propellantKg": 35,
+   "costM": 108.9,
+   "budgetM": 125
+  },
+  "imaging|export_control|f1a1c1o1": {
+   "ev": 0.7801713258340819,
+   "orbit": "leo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "standard",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 40,
+   "costM": 134.8,
+   "budgetM": 145
+  },
+  "imaging|launch_manifest|f1a1c1o1": {
+   "ev": 0.8417177612879163,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 85,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "imaging|flagship|f1a1c1o1": {
+   "ev": 0.8922182807125983,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "biprop",
+   "propellantKg": 60,
+   "costM": 158.4,
+   "budgetM": 165
+  },
+  "imaging|nominal|f1a1c1o1": {
+   "ev": 0.8417177612879163,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 85,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "climate|solar_flare|f1a1c1o1": {
+   "ev": 0.8343194279879965,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 75,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "climate|geomagnetic_storm|f1a1c1o1": {
+   "ev": 0.8418346355050319,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 90,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "climate|bad_weather|f1a1c1o1": {
+   "ev": 0.6945781005683191,
+   "orbit": "leo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "standard",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 35,
+   "costM": 134.8,
+   "budgetM": 140
+  },
+  "climate|small_debris|f1a1c1o1": {
+   "ev": 0.8290397516180049,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 85,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "climate|orbital_congestion|f1a1c1o1": {
+   "ev": 0.8418346355050319,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 90,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "climate|limited_ground_station|f1a1c1o1": {
+   "ev": 0.7053526372686195,
+   "orbit": "leo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "standard",
+    "attitude": "standard",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 35,
+   "costM": 141.8,
+   "budgetM": 145
+  },
+  "climate|mass_growth|f1a1c1o1": {
+   "ev": 0.847539769611459,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 85,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "climate|budget_cut|f1a1c1o1": {
+   "ev": 0.6646516655151125,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hydrazine",
+   "propellantKg": 35,
+   "costM": 108.9,
+   "budgetM": 125
+  },
+  "climate|export_control|f1a1c1o1": {
+   "ev": 0.704082544062267,
+   "orbit": "leo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "standard",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 40,
+   "costM": 134.8,
+   "budgetM": 145
+  },
+  "climate|launch_manifest|f1a1c1o1": {
+   "ev": 0.8417177612879163,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 85,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "climate|flagship|f1a1c1o1": {
+   "ev": 0.8922182807125983,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "biprop",
+   "propellantKg": 60,
+   "costM": 158.4,
+   "budgetM": 165
+  },
+  "climate|nominal|f1a1c1o1": {
+   "ev": 0.8417177612879163,
+   "orbit": "leo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 85,
+   "costM": 144.8,
+   "budgetM": 145
+  },
+  "weather|solar_flare|f1a1c1o1": {
+   "ev": 0.8835552612754065,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 870,
+   "costM": 158.7,
+   "budgetM": 160
+  },
+  "weather|geomagnetic_storm|f1a1c1o1": {
+   "ev": 0.9038138013875511,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 1110,
+   "costM": 158.7,
+   "budgetM": 160
+  },
+  "weather|bad_weather|f1a1c1o1": {
+   "ev": 0.8801220164103598,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "hydrazine",
+   "propellantKg": 1100,
+   "costM": 152.7,
+   "budgetM": 155
+  },
+  "weather|small_debris|f1a1c1o1": {
+   "ev": 0.9035029741222514,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 965,
+   "costM": 158.7,
+   "budgetM": 160
+  },
+  "weather|orbital_congestion|f1a1c1o1": {
+   "ev": 0.9112201015009462,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 965,
+   "costM": 158.7,
+   "budgetM": 160
+  },
+  "weather|limited_ground_station|f1a1c1o1": {
+   "ev": 0.9112201015009462,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 965,
+   "costM": 158.7,
+   "budgetM": 160
+  },
+  "weather|mass_growth|f1a1c1o1": {
+   "ev": 0.9112218537994708,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 1110,
+   "costM": 158.7,
+   "budgetM": 160
+  },
+  "weather|budget_cut|f1a1c1o1": {
+   "ev": 0.8550979199487468,
+   "orbit": "geo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "premium"
+   },
+   "fuel": "biprop",
+   "propellantKg": 680,
+   "costM": 120.2,
+   "budgetM": 140
+  },
+  "weather|export_control|f1a1c1o1": {
+   "ev": 0.32218577049810165,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "economy",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "biprop",
+   "propellantKg": 215,
+   "costM": 104.6,
+   "budgetM": 160
+  },
+  "weather|launch_manifest|f1a1c1o1": {
+   "ev": 0.85626323016685,
+   "orbit": "geo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "premium"
+   },
+   "fuel": "biprop",
+   "propellantKg": 770,
+   "costM": 117.8,
+   "budgetM": 160
+  },
+  "weather|flagship|f1a1c1o1": {
+   "ev": 0.8236221700237435,
+   "orbit": "geo",
+   "rocket": "pslv",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hall",
+   "propellantKg": 265,
+   "costM": 166.1,
+   "budgetM": 180
+  },
+  "weather|nominal|f1a1c1o1": {
+   "ev": 0.9112201015009462,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "premium",
+    "comm": "premium",
+    "payload": "standard",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 965,
+   "costM": 158.7,
+   "budgetM": 160
+  },
+  "comms|solar_flare|f1a1c1o1": {
+   "ev": 0.7972838203959165,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "premium",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hall",
+   "propellantKg": 765,
+   "costM": 243.9,
+   "budgetM": 250
+  },
+  "comms|geomagnetic_storm|f1a1c1o1": {
+   "ev": 0.8206361320644979,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "premium",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hall",
+   "propellantKg": 975,
+   "costM": 243.9,
+   "budgetM": 250
+  },
+  "comms|bad_weather|f1a1c1o1": {
+   "ev": 0.8271733526861084,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "premium",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hall",
+   "propellantKg": 975,
+   "costM": 243.9,
+   "budgetM": 245
+  },
+  "comms|small_debris|f1a1c1o1": {
+   "ev": 0.8407521357810654,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "premium",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hall",
+   "propellantKg": 850,
+   "costM": 243.9,
+   "budgetM": 250
+  },
+  "comms|orbital_congestion|f1a1c1o1": {
+   "ev": 0.8502415793634513,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "premium",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hall",
+   "propellantKg": 975,
+   "costM": 243.9,
+   "budgetM": 250
+  },
+  "comms|limited_ground_station|f1a1c1o1": {
+   "ev": 0.8502415793634513,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "premium",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hall",
+   "propellantKg": 975,
+   "costM": 243.9,
+   "budgetM": 250
+  },
+  "comms|mass_growth|f1a1c1o1": {
+   "ev": 0.8502415793634513,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "premium",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hall",
+   "propellantKg": 1125,
+   "costM": 243.9,
+   "budgetM": 250
+  },
+  "comms|budget_cut|f1a1c1o1": {
+   "ev": 0.6197837965659516,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "hall",
+   "propellantKg": 795,
+   "costM": 228.6,
+   "budgetM": 230
+  },
+  "comms|export_control|f1a1c1o1": {
+   "ev": 0.4814571511007075,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "standard",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "hydrazine",
+   "propellantKg": 2715,
+   "costM": 163.3,
+   "budgetM": 250
+  },
+  "comms|launch_manifest|f1a1c1o1": {
+   "ev": 0.6929670145887153,
+   "orbit": "geo",
+   "rocket": "heavy",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "standard",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "biprop",
+   "propellantKg": 4210,
+   "costM": 246.4,
+   "budgetM": 250
+  },
+  "comms|flagship|f1a1c1o1": {
+   "ev": 0.888858791711802,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "premium",
+    "payload": "premium",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "premium"
+   },
+   "fuel": "hall",
+   "propellantKg": 865,
+   "costM": 262.9,
+   "budgetM": 270
+  },
+  "comms|nominal|f1a1c1o1": {
+   "ev": 0.8502415793634513,
+   "orbit": "geo",
+   "rocket": "medium",
+   "parts": {
+    "power": "standard",
+    "comm": "standard",
+    "payload": "premium",
+    "attitude": "premium",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "hall",
+   "propellantKg": 975,
+   "costM": 243.9,
+   "budgetM": 250
+  },
+  "ionosphere|solar_flare|f1a1c1o1": {
+   "ev": 0.8501740418047085,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "premium",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "economy",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 10,
+   "costM": 39,
+   "budgetM": 40
+  },
+  "ionosphere|geomagnetic_storm|f1a1c1o1": {
+   "ev": 0.8643065748655799,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "economy",
+    "structure": "standard",
+    "computer": "economy"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 10,
+   "costM": 35.7,
+   "budgetM": 40
+  },
+  "ionosphere|bad_weather|f1a1c1o1": {
+   "ev": 0.8211035476537782,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "standard",
+    "attitude": "economy",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "hydrazine",
+   "propellantKg": 5,
+   "costM": 28.7,
+   "budgetM": 35
+  },
+  "ionosphere|small_debris|f1a1c1o1": {
+   "ev": 0.8666958140406461,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "economy",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 5,
+   "costM": 36.9,
+   "budgetM": 40
+  },
+  "ionosphere|orbital_congestion|f1a1c1o1": {
+   "ev": 0.8643065748655799,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "economy",
+    "structure": "standard",
+    "computer": "economy"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 10,
+   "costM": 35.7,
+   "budgetM": 40
+  },
+  "ionosphere|limited_ground_station|f1a1c1o1": {
+   "ev": 0.87857193459234,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "economy",
+    "structure": "standard",
+    "computer": "economy"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 5,
+   "costM": 35.7,
+   "budgetM": 40
+  },
+  "ionosphere|mass_growth|f1a1c1o1": {
+   "ev": 0.8643065748655799,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "economy",
+    "structure": "standard",
+    "computer": "economy"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 10,
+   "costM": 35.7,
+   "budgetM": 40
+  },
+  "ionosphere|budget_cut|f1a1c1o1": {
+   "ev": 0.40565795379970915,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "economy",
+    "attitude": "economy",
+    "structure": "economy",
+    "computer": "standard"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 10,
+   "costM": 19.7,
+   "budgetM": 20
+  },
+  "ionosphere|export_control|f1a1c1o1": {
+   "ev": 0.8245587790501925,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "standard",
+    "attitude": "economy",
+    "structure": "standard",
+    "computer": "standard"
+   },
+   "fuel": "hydrazine",
+   "propellantKg": 5,
+   "costM": 28.7,
+   "budgetM": 40
+  },
+  "ionosphere|launch_manifest|f1a1c1o1": {
+   "ev": 0.87857193459234,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "economy",
+    "structure": "standard",
+    "computer": "economy"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 5,
+   "costM": 35.7,
+   "budgetM": 40
+  },
+  "ionosphere|flagship|f1a1c1o1": {
+   "ev": 0.9205810424117274,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "premium",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "economy",
+    "structure": "premium",
+    "computer": "standard"
+   },
+   "fuel": "biprop",
+   "propellantKg": 10,
+   "costM": 50,
+   "budgetM": 60
+  },
+  "ionosphere|nominal|f1a1c1o1": {
+   "ev": 0.87857193459234,
+   "orbit": "leo",
+   "rocket": "light",
+   "parts": {
+    "power": "standard",
+    "comm": "economy",
+    "payload": "premium",
+    "attitude": "economy",
+    "structure": "standard",
+    "computer": "economy"
+   },
+   "fuel": "af_m315e",
+   "propellantKg": 5,
+   "costM": 35.7,
+   "budgetM": 40
+  }
+ }
+}
