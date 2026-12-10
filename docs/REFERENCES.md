@@ -2,10 +2,6 @@
 
 This document records the external data sources cited throughout the project, primarily the space history trivia paired with each achievement on the "Achievements" showcase screen.
 
-## The Challenge Itself
-
-- [NASA Space Apps Challenge 2026 — Space Mission Design Game](https://www.spaceappschallenge.org/2026/challenges/space-mission-design-game/) — Official challenge page; serves as the basis for the project's requirements and difficulty calibration.
-
 ## Real-World Data in the Mission Model
 
 Every mechanic in the game is grounded in real space engineering principles. The figures below are hardcoded in `js/data.js`, with parenthetical notes explaining their in-game usage.
