@@ -10,7 +10,7 @@ This document records the external data sources cited throughout the project, pr
 
 Every mechanic in the game is grounded in real space engineering principles. The figures below are hardcoded in `js/data.js`, with parenthetical notes explaining their in-game usage.
 
-### Official NASA Resources Used (Compiled by You-Ren Zhou)
+### Official NASA Resources Used
 - **Design and Development of Science Missions** [Official Resource](https://www.nasa.gov/wp-content/uploads/2025/04/250323-design-and-develop-science-mission.pdf?emrc=a454cf): Outlines the systems engineering methodology used to develop scientific space missions, explaining how missions progress from initial science requirements through definition, design, verification, and implementation. Used as a development guide for this project.
 - **Mission Design Lab** [Official Resource](https://etd.gsfc.nasa.gov/capabilities/integrated-design-center/mission-design-lab/): NASA's Mission Design Lab is a collaborative environment where engineers and scientists rapidly develop and evaluate space mission concepts, turning initial ideas into technically vetted mission designs. Used as a design guide during this hackathon.
 - **NASA Mission Visualization** [Official Resource](https://nasa.github.io/mission-viz/): Referenced for visualization approaches.
@@ -90,25 +90,25 @@ Every mechanic in the game is grounded in real space engineering principles. The
 - **Kinetic Energy Calculation:** A 1 cm aluminum sphere (~1.4 g) impacting at 10 km/s carries $\frac{1}{2}mv^2 \approx 70\text{ kJ}$, equivalent to a 250 kg object moving at 85 km/h (direct calculation).
 - Other referenced events and failure cases (Apollo 12 lightning strike, ADEOS-II, CRS-7, AsiaSat 3, Galileo high-gain antenna) are widely documented spaceflight history.
 
-### Space Weather (Compiled by Yan-Yi Li)
+### Space Weather
 
 - **NOAA Space Weather Scales:** Per 11-year solar cycle, R3 (X1 flares) occur ~175 times, R4 (X10) ~8 times, R5 (X20) < 1 time; G5 extreme geomagnetic storms occur ~4 times per cycle: [NOAA Space Weather Scales — SWPC](https://www.swpc.noaa.gov/noaa-scales-explanation)
 - **May 2024 G5 Geomagnetic Storm:** [“Extreme” G5 geomagnetic storm reaches Earth — CBS News](https://www.cbsnews.com/amp/texas/news/severe-geomagnetic-storm-watch-issued-unusual-solar-event)
 
 > In-game "Solar Storm Alert" frequencies (~0.09/yr in LEO, ~0.07/yr in GEO) are lower than the real-world G5 average (~0.36/yr). This pacing adjustment filters down to events severe enough to require active operator intervention.
 
-### Taiwan Space Missions (Compiled by Yan-Yi Li)
+### Taiwan Space Missions
 
 - **FORMOSAT-5 Remote Sensing Instrument (RSI):** 450 mm aperture, 720 km SSO, 2 m panchromatic / 4 m multispectral resolution, 24 km swath, launched on Falcon 9 in 2017: [FORMOSAT-5 — CATALYST](https://catalyst.earth/catalyst-system-files/professional-help/references/gdb_r/Formosat-5.html); [RSI (FORMOSAT-5) — WMO OSCAR](https://space.oscar.wmo.int/instruments/view/rsi_formosat_5)
 - **Diffraction Limit Verification:** $1.22 \times 550\text{ nm} \times 720\text{ km} \div 0.45\text{ m} \approx 1.1\text{ m}$; actual 2 m resolution is detector-pixel-limited, consistent with the theoretical diffraction floor.
 - **FORMOSAT-7 (COSMIC-2) GNSS Radio Occultation:** Measures refracted navigation signals passing through Earth's atmosphere to invert vertical profiles of temperature, pressure, and humidity unaffected by cloud cover, feeding global numerical weather prediction models: [TASA](https://www.tasa.org.tw/en-US/space-knowledge/b9a512b9-deac-416b-a114-4ed87974209a)
 
-### Structural Materials (Compiled by Yan-Yi Li)
+### Structural Materials
 
 - **6061-T6 vs. 7075-T6 Aluminum:** Yield strength ~276 MPa vs. ~503 MPa (~1.8× stronger): standard aerospace material properties.
 - **Trade-offs among CubeSat Open Frames, Aluminum Honeycomb Sandwich Panels, and Monolithic Load-Bearing Structures:** Based on structural comparison tables compiled by Yan-Yi Li.
 
-### Attitude Control (Compiled by Yong-Wei Liang)
+### Attitude Control
 
 - **Dipole Geomagnetic Field Scaling ($\propto 1/r^3$):** $(42,157\text{ km} \div 6,921\text{ km})^3 \approx 226$ (direct calculation).
 - **NASA FASTSAT-HSV01 (~180 kg):** Controlled exclusively using three orthogonal magnetorquers: *Design and Integration of an All-Magnetic Attitude Control System for FASTSAT-HSV01's Multiple Pointing Objectives* (provided by Yong-Wei Liang).
@@ -117,7 +117,7 @@ Every mechanic in the game is grounded in real space engineering principles. The
 - **Hubble June 2021 Payload Computer Anomaly:** Entered safe mode for ~1 month before switching to redundant backup hardware (NASA press releases).
 - In-game pointing accuracies (2° for magnetorquers, 0.02° for reaction wheels) and mission pointing requirements are **game estimates**, scaled realistically to match SmallSat magnetic control (a few degrees) versus star tracker + reaction wheel precision (hundredths of a degree).
 
-### Thermal Control (Compiled by Yong-Wei Liang)
+### Thermal Control
 
 - **Radiative Heat Rejection:** Stefan–Boltzmann law ($\varepsilon\sigma T^4 \approx 355\text{ W/m}^2$ at $\varepsilon = 0.85$ and $20^\circ\text{C}$); net rejection figures accounting for Earth IR and albedo (250 W/m² in LEO, 330 W/m² in GEO) are **game estimates**.
 - **FORMOSAT-5 Rear Solar Panel Radiator:** [Solar Panel Temperature Reduction Study of FORMOSAT-5 Satellite](https://www.airitilibrary.com/Article/Detail/19907710-201106-201108030008-201108030008-111-117)
@@ -150,7 +150,7 @@ Every mechanic in the game is grounded in real space engineering principles. The
 
 > Plasma instrument costs, daily data volumes, Langmuir probe mass/power, the "7-parameter" scoring formula, and the Ionosphere mission budget are **game estimates**.
 
-### Flight Computers (Compiled in "rocket game Computer selection", Added 2026-11-09)
+### Flight Computers
 
 Team members compared five real-world spaceflight computers (sourced from manufacturer datasheets, SatCatalog, and satsearch):
 
@@ -166,7 +166,7 @@ Team members compared five real-world spaceflight computers (sourced from manufa
 
 ### Font & Art Asset Licenses
 
-- **Cubic 11 (俐方體11號):** [ACh-K/Cubic-11 — GitHub](https://github.com/ACh-K/Cubic-11), licensed under SIL Open Font License 1.1, loaded via jsDelivr pinned at v1.500.
+- **Cubic 11:** [ACh-K/Cubic-11 — GitHub](https://github.com/ACh-K/Cubic-11), licensed under SIL Open Font License 1.1, loaded via jsDelivr pinned at v1.500.
 - **Noto Sans TC:** Google Fonts, licensed under SIL Open Font License 1.1.
 - All in-game pixel icons, panel frames, starfield backgrounds, launchpad graphics, components, and rocket sprites are procedurally generated via Python scripts in this repository (`tools/` directory); `image/Stars/Saturn.png` was contributed by a team member.
 
