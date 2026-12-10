@@ -1,6 +1,6 @@
 # Game Design Document — Space Actuary
 
-Official Game Title: **太空精算師** (English: **Space Actuary**). The word "Actuary" reflects the core gameplay loop—calculating and balancing trade-offs across budget, mass, and reliability.
+Official Game Title: **Space Actuary**. The word "Actuary" reflects the core gameplay loop—calculating and balancing trade-offs across budget, mass, and reliability.
 
 ## 1. Challenge Background
 
@@ -101,7 +101,7 @@ Official Summary (Excerpt): Designing a space mission requires making trade-offs
 
 ## Visual & UI Unification
 
-- **Typography:** Titles, buttons, numbers, and labels switched to Traditional Chinese pixel font **Cubic 11** (俐方體11號, SIL OFL license, loaded via jsDelivr pinned at v1.500); body paragraphs use **Noto Sans TC**. Previously, Press Start 2P only supported Latin characters, causing Chinese characters to fall back to system fonts and mix two typefaces inside a single button.
+- **Typography:** Titles, buttons, numbers, and labels switched to Traditional Chinese pixel font **Cubic 11** ( SIL OFL license, loaded via jsDelivr pinned at v1.500); body paragraphs use **Noto Sans TC**. Previously, Press Start 2P only supported Latin characters, causing Chinese characters to fall back to system fonts and mix two typefaces inside a single button.
 - **Font Sizes:** Pixel fonts restricted strictly to 11 / 16 / 22 / 33 / 44 px; body text restricted to 12 / 13 / 14 px.
 - **Color Palette:** Centralized as CSS variables at the top of `css/style.css`; eliminated hardcoded hex values in components.
 - **Frames:** Major panels use 9-slice frames matching the button palette (with HUD corner brackets); cards and list items use 2 px solid borders with 4 px border-radius.
@@ -173,11 +173,11 @@ Team playtesting combined with analytical scripts pinpointed one root flaw: **sm
 
 ### Playtest Round 2: Demand-Sized Power Systems, Heavy Comms Satellites, & Ground Station Commands
 
-- **Auto-Sized Power Systems Based on Power Demand** (Yong-Wei Liang, JOY): Previously, power tiers had fixed outputs (150 W / 5 kW / 20 kW), allowing a 100 W SmallSat to mount a 20 kW array and mindlessly max out every other part. Real spacecraft engineering sizes the solar array *after* calculating bus and payload power loads. Players now choose **solar array technology**: Body-Mounted Cells (25 W/kg, 300 W cap, COTS), Deployable GaAs Arrays (35 W/kg, Space-grade), and Roll-Out ROSA Arrays (70 W/kg, includes redundant batteries). Required array wattage = (Bus + Payload + Electric Thruster Load) ÷ Orbital Sunlight Factor, scaling mass and cost linearly per watt.
+- **Auto-Sized Power Systems Based on Power Demand** : Previously, power tiers had fixed outputs (150 W / 5 kW / 20 kW), allowing a 100 W SmallSat to mount a 20 kW array and mindlessly max out every other part. Real spacecraft engineering sizes the solar array *after* calculating bus and payload power loads. Players now choose **solar array technology**: Body-Mounted Cells (25 W/kg, 300 W cap, COTS), Deployable GaAs Arrays (35 W/kg, Space-grade), and Roll-Out ROSA Arrays (70 W/kg, includes redundant batteries). Required array wattage = (Bus + Payload + Electric Thruster Load) ÷ Orbital Sunlight Factor, scaling mass and cost linearly per watt.
 - SmallSats can no longer trivially mount electric propulsion: adding a Hall thruster requires an extra 1,350 W, bloating solar array mass and cost—and body-mounted cells (300 W max) cannot ignite it at all.
 - **High-Throughput Transponder Mass Increased from 1,400 → 2,200 kg** (ViaSat-1 launched at ~6.7 metric tons). A chemically propelled premium comms satellite now exceeds Falcon 9's 5.5-ton GTO payload limit, forcing players to either buy Falcon Heavy or switch to an all-electric bus—mirroring the real-world emergence of Boeing's all-electric 702SP platform. Theoretical optimum is Falcon 9 + Hall Thruster, with Falcon Heavy + Bipropellant as a close runner-up.
 - **Re-Calibrated Budgets:** Imaging & Climate LEO = $145M; Comms GEO = $250M.
 - **Medal Adjustments:** Restricted *All-Electric* to Typhoon Tracking (lowering score threshold from 90 → 80). Since Comms already favors all-electric as its optimal build, replaced its medal with **"Instant Broadcast"**: use chemical propulsion with Score ≥ 75 (effectively requiring Falcon Heavy, giving the heavy launcher a clear purpose).
 - **Estimated Propellant Readout on Thruster Cards:** Cards now display "Estimated propellant needed for this mission: ~X kg." LEO requires only ~0.15 km/s, so thruster choice barely changes propellant mass (accurate physics), whereas GEO requires ~2.6 km/s, making efficiency differences immediately obvious.
-- **Ground Station Pass QTE** (Suggested by Yan-Yi Li): During operations, whenever a LEO satellite passes over Hsinchu, a "Send Downlink Command" button pops up for ~1.6 s (GEO triggers a routine command prompt every 3 s). Results screen displays successful contact count. Because real satellites buffer data onboard until commanded by a ground station, missed prompts do not penalize mission value or score.
+- **Ground Station Pass QTE** : During operations, whenever a LEO satellite passes over Hsinchu, a "Send Downlink Command" button pops up for ~1.6 s (GEO triggers a routine command prompt every 3 s). Results screen displays successful contact count. Because real satellites buffer data onboard until commanded by a ground station, missed prompts do not penalize mission value or score.
 - **Rejected:** Deep-space / interplanetary probes (You-Ren Zhou: mechanics would become overly complex). Pending clarification from Yong-Wei Liang on what "risks feel too simple" entails.
