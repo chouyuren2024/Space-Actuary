@@ -79,15 +79,14 @@ Official Summary (Excerpt): Designing a space mission requires making trade-offs
 - **Waterfall Chart Replacing Radar Chart:** Starts from an ideal 100% mission, sequentially subtracting losses from Coverage, Performance, Data Downlink, Power, and Lifespan (red bars = design bottlenecks) to arrive at Design Value; then subtracts Launch, Deployment, and Operational risks (orange bars) to arrive at Expected Value; finally displays Theoretical Optimum and Actual Delivered Value side-by-side. Because the 6 radar axes are multiplicative, polygon area was meaningless; the waterfall chart immediately shows "what ate the mission value."
 - **Personal Best:** Tracks highest Actuarial Score per mission type.
 
-### Restrictive Events (Adapted from You-Ren Zhou's Proposals)
-
+### Restrictive Events
 - **Export Control:** All components restricted to Economy or Standard tiers (reflecting real ITAR/EAR regulations, which most commonly restrict radiation-hardened electronics and high-resolution optics).
 - **Crowded Launch Manifest:** Falcon 9 is fully booked with constellation deployments; players may only select Electron or Falcon Heavy.
 - **National Flagship Program:** Payload must be Premium tier, but budget increases by +$20M.
 - Restricted cards are grayed out with explicit explanations; both Theoretical Optimum and Post-Mission Actuarial Analysis evaluate only valid choices so scoring remains fair. Exhaustive enumeration verified that every mission remains solvable under all three events with distinct optimal builds (e.g., Typhoon Tracking under Export Control caps at 33% value because without a Ka-band high-gain dish, GEO data barely gets downlinked).
 - Rejected "International Condemnation: 50% pre-launch failure chance": Offers no player agency, reflects no real mechanism, and teaches nothing.
 
-### Attitude Control Subsystem (Data by Yong-Wei Liang)
+### Attitude Control Subsystem 
 
 - New subsystem **"Attitude Control,"** unlocked alongside Propulsion in Level 2 (auto-equipped with 3 reaction wheels in Level 1):
   - *Economy:* Magnetorquers (~2° pointing accuracy, 3 kg, $0.5M). Geomagnetic field strength scales as $1/r^3$, meaning GEO's field is ~1/226th that of a 550 km LEO—resulting in > 90° equivalent pointing error ("unable to stabilize pointing") and zero mission value.
@@ -146,7 +145,7 @@ Team playtesting combined with analytical scripts pinpointed one root flaw: **sm
 - **Stuck-Player Hints:** Failing the same level twice prompts ORBIT to hint at the optimal orbit on the Briefing/Design screens; a 3rd failure hints at the optimal rocket, and a 4th hints at the payload tier.
 - Rocket failure flavor text now cites real historical failures for each specific launcher (Electron Flight 13 in 2020, PSLV 2025–2026 failures, Falcon 9 CRS-7).
 
-### Ascent Animation Overhaul (Feedback by Yuan-Li Chen)
+### Ascent Animation Overhaul
 
 - **Gravity Turn Trajectory:** Rockets lift off vertically from the pad before pitching east, allowing gravity to curve the trajectory until horizontal at orbital insertion. Trajectory approximates a typical LEO ascent (modeled on Falcon 9: Mach 1 at ~T+1:10, Max-Q at ~T+1:20, MECO at ~T+2:45 around 85 km, reaching ~7.8 km/s horizontal velocity at insertion), with rocket pitch matching the flight path angle. Altitude and downrange distance use logarithmic scaling so both the launchpad and the Kármán line fit cleanly into a single sequence.
 - **Telemetry Altimeter:** Live readouts for altitude, velocity, and pitch angle demonstrate that "altitude is reached long before orbital velocity"—showing players that staying in orbit is about horizontal speed.
@@ -154,7 +153,7 @@ Team playtesting combined with analytical scripts pinpointed one root flaw: **sm
 - Dice rolls align with physical flight events: Ascent check pauses at Max-Q; Orbit Insertion check pauses mid-Stage 2 burn.
 - Removed the 8 background solar system planets from the ascent view, as seeing planets lined up during launch violated scientific realism.
 
-### Learning Objectives & Post-Mission Quiz (Suggested by Yuan-Li Chen)
+### Learning Objectives & Post-Mission Quiz
 
 - **Level Learning Objectives:** Campaign briefings list 1–3 verifiable learning goals at the top (Level 1: Orbit selection & GEO comms; Level 2: Rocket equation, electric propulsion, magnetorquers; Level 3: Environmental events alter risk; Level 4: Reserves & anomaly response).
 - **"What You Learned" Quiz:** Results screen presents 2 multiple-choice questions (3 options each) with instant feedback and one-line explanations. Campaign levels quiz mechanics taught in that specific stage; Free Play draws from a pool of 10 questions. Questions dynamically insert numbers from the player's actual mission (e.g., their chosen comm system's downlink rate in LEO vs. GEO).
